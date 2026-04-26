@@ -1,11 +1,13 @@
 :root {
-  --bg: #eceef5;
+  --bg: #edf1ff;
+  --bg-soft: #f9fbff;
   --text: #1f2a44;
-  --muted: #54617d;
+  --muted: #55627e;
   --paper: #ffffff;
   --accent: #3d67f4;
   --accent-dark: #2b4fcc;
   --line: #d8def1;
+  --shadow: 0 24px 60px rgba(28, 42, 72, 0.12);
 }
 
 * {
@@ -17,41 +19,54 @@ body {
   min-width: 320px;
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   color: var(--text);
-  background: linear-gradient(140deg, #edf0ff, #f8f9fd);
+  background:
+    radial-gradient(circle at top left, rgba(61, 103, 244, 0.12), transparent 24%),
+    linear-gradient(140deg, var(--bg), var(--bg-soft));
 }
 
 .topbar {
-  width: min(980px, 100%);
-  margin: 20px auto 0;
+  width: min(1240px, 100%);
+  margin: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 16px;
+  gap: 20px;
+  padding: 36px 24px 0;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .topbar h1 {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1;
 }
 
 .topbar-actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .action-btn {
   position: relative;
   overflow: hidden;
   border: none;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: 700;
   color: #fff;
   background: var(--accent);
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .action-btn:hover {
@@ -62,77 +77,90 @@ body {
   transform: scale(0.98);
 }
 
+.action-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
 .action-btn-secondary {
   background: #7686a8;
 }
 
 .page {
-  width: min(980px, 100%);
-  margin: 16px auto 36px;
-  padding: 0 16px;
+  width: min(1240px, 100%);
+  margin: 24px auto 48px;
+  padding: 0 24px;
 }
 
 .resume {
   background: var(--paper);
-  border-radius: 16px;
+  border-radius: 24px;
   border: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(28, 42, 72, 0.08);
-  padding: 28px;
+  box-shadow: var(--shadow);
+  padding: 44px;
 }
 
 .resume-head {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding-bottom: 26px;
+}
+
+.identity {
+  max-width: 720px;
 }
 
 .resume-head h2 {
-  margin: 0 0 8px;
-  font-size: 32px;
+  margin: 0 0 10px;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.05;
 }
 
 .role {
   margin: 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 22px;
 }
 
 .contacts {
-  min-width: 220px;
+  min-width: 260px;
+  padding-top: 8px;
 }
 
 .contacts p {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--muted);
+  font-size: 17px;
 }
 
 .resume-block {
-  margin-top: 20px;
+  margin-top: 28px;
 }
 
 .resume-block h3 {
-  margin: 0 0 10px;
-  font-size: 19px;
+  margin: 0 0 14px;
+  font-size: 26px;
 }
 
 .resume-block p {
   margin: 0;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.75;
 }
 
 .resume-grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  grid-template-columns: 1.15fr 0.85fr;
 }
 
 .editable {
   outline: 2px solid transparent;
-  border-radius: 6px;
-  padding: 2px 3px;
+  border-radius: 8px;
+  padding: 3px 4px;
   transition: outline-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -143,11 +171,13 @@ body {
 
 .editable-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 24px;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .editable-list li {
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .edited-highlight {
@@ -179,17 +209,58 @@ body {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .resume {
-    padding: 20px;
+    padding: 28px;
   }
 
   .resume-grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar {
+    padding-top: 24px;
+    align-items: stretch;
+  }
+
+  .topbar h1 {
+    font-size: 32px;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .resume {
+    padding: 22px;
+    border-radius: 18px;
+  }
 
   .resume-head h2 {
-    font-size: 28px;
+    font-size: 30px;
+  }
+
+  .role,
+  .resume-block p,
+  .editable-list,
+  .contacts p {
+    font-size: 16px;
+  }
+
+  .resume-block h3 {
+    font-size: 22px;
   }
 }
 

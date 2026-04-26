@@ -62,15 +62,51 @@ function setupRippleEffect() {
   });
 }
 
+async function exportResumeToPdf() {
+  const resume = document.getElementById("resume");
+  const downloadBtn = document.getElementById("downloadPdfBtn");
+
+  if (!resume || !downloadBtn) return;
+
+  if (!window.html2pdf) {
+    window.print();
+    return;
+  }
+
+  const previousLabel = downloadBtn.textContent;
+  downloadBtn.disabled = true;
+  downloadBtn.textContent = "Готовим PDF...";
+
+  const options = {
+    margin: [10, 10, 10, 10],
+    filename: "resume-gurachevskii-nikita.pdf",
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+    pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+  };
+
+  try {
+    await window.html2pdf().set(options).from(resume).save();
+  } finally {
+    downloadBtn.disabled = false;
+    downloadBtn.textContent = previousLabel;
+  }
+}
+
 function setupPdfDownload() {
   const downloadBtn = document.getElementById("downloadPdfBtn");
+  if (!downloadBtn) return;
+
   downloadBtn.addEventListener("click", () => {
-    window.print();
+    exportResumeToPdf();
   });
 }
 
 function setupResetButton() {
   const resetBtn = document.getElementById("resetBtn");
+  if (!resetBtn) return;
+
   resetBtn.addEventListener("click", () => {
     const fields = document.querySelectorAll(".editable[data-key]");
     fields.forEach((el) => {

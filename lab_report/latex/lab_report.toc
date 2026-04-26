@@ -9,7 +9,7 @@
 \contentsline {section}{\numberline {1.6}Результаты работы}{5}{section.1.6}%
 \contentsline {section}{\numberline {1.7}Листинг исходного кода}{8}{section.1.7}%
 \contentsline {subsection}{\numberline {1.7.1}HTML-разметка страницы}{8}{subsection.1.7.1}%
-\contentsline {subsection}{\numberline {1.7.2}CSS-стили}{10}{subsection.1.7.2}%
-\contentsline {subsection}{\numberline {1.7.3}JavaScript-логика}{16}{subsection.1.7.3}%
-\contentsline {section}{\numberline {1.8}Выводы}{18}{section.1.8}%
-\contentsline {chapter}{Заключение}{19}{chapter*.7}%
+\contentsline {subsection}{\numberline {1.7.2}CSS-стили}{11}{subsection.1.7.2}%
+\contentsline {subsection}{\numberline {1.7.3}JavaScript-логика}{17}{subsection.1.7.3}%
+\contentsline {section}{\numberline {1.8}Выводы}{20}{section.1.8}%
+\contentsline {chapter}{Заключение}{21}{chapter*.7}%

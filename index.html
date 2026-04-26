@@ -8,7 +8,10 @@
   </head>
   <body>
     <header class="topbar no-print">
-      <h1>Резюме</h1>
+      <div>
+        <p class="eyebrow">Лабораторная работа 14</p>
+        <h1>Интерактивное резюме</h1>
+      </div>
       <div class="topbar-actions">
         <button id="downloadPdfBtn" class="action-btn ripple">Скачать PDF</button>
         <button id="resetBtn" class="action-btn ripple action-btn-secondary">Сбросить</button>
@@ -18,7 +21,7 @@
     <main class="page">
       <article id="resume" class="resume">
         <section class="resume-head">
-          <div>
+          <div class="identity">
             <h2
               class="editable"
               contenteditable="true"
@@ -57,8 +60,9 @@
             data-key="about"
             spellcheck="false"
           >
-            Изучаю веб-технологии, работаю с HTML, CSS и JavaScript, интересуюсь созданием адаптивных интерфейсов и
-            развитием практических навыков фронтенд-разработки.
+            Изучаю веб-технологии, работаю с HTML, CSS и JavaScript, интересуюсь
+            созданием адаптивных интерфейсов и развитием практических навыков
+            фронтенд-разработки.
           </p>
         </section>
 
@@ -92,13 +96,15 @@
         <section class="resume-block">
           <h3>Проекты</h3>
           <p class="editable" contenteditable="true" data-key="project1" spellcheck="false">
-            Учебные лабораторные работы по веб-технологиям: сайты на HTML/CSS, интерактивные страницы на JavaScript,
-            работа с API, оформление отчётов и подготовка проектов к публикации.
+            Учебные лабораторные работы по веб-технологиям: сайты на HTML/CSS,
+            интерактивные страницы на JavaScript, работа с API, оформление отчётов
+            и подготовка проектов к публикации.
           </p>
         </section>
       </article>
     </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="./js/main.js"></script>
   </body>
 </html>
